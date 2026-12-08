@@ -1,34 +1,33 @@
-# Software development projects
-
-Projects spanning web applications, Android utilities, and embedded systems.
-
-- **Backend:** Python, FastAPI, Node.js, Express, REST APIs
-- **Frontend:** React, Vite, JavaScript, HTML, CSS
-- **Languages:** Python, JavaScript, Java, PHP, SQL, C
-- **Databases:** MySQL, PostgreSQL, MongoDB
-- **Android and embedded:** Java, Android, BLE, ESP32-CAM, Arduino, HTTP, Wi-Fi
-- **Tools and platforms:** Git, GitHub, Linux, Windows, Android Studio, Arduino IDE
-
-## Featured projects
-
-| Project | Description | Technologies |
-| --- | --- | --- |
-| [ESP32-CAM BLE + Wi-Fi Remote](https://github.com/dhia336/esp32-cam-ble-remote) | Android remote for an ESP32-CAM with BLE controls, SD-card photo and AVI recording, file browsing, camera settings, telemetry, and Wi-Fi MJPEG streaming/transfers | Java, Android, BLE, ESP32-CAM, Arduino, HTTP, Wi-Fi |
-| [20-20-20 Eye Care](https://github.com/dhia336/EyeRule2020) | Android reminder app with a configurable eye-break timer and fullscreen break overlay | Android |
-| [Animation Portfolio](https://github.com/dhia336/animation-portfolio) | Motion-design portfolio with an interactive gallery, animated typography, and smooth scrolling | React, GSAP, Three.js |
-| [Plant Timelapse](https://github.com/dhia336/Plant-Timelapse) | ESP32-CAM project for capturing plant growth images to a microSD card | ESP32-CAM, Arduino |
-| [Training Management System](https://github.com/dhia336/Training-Managment-System) | Web application for managing training participants, trainers, training cycles, and dashboard statistics | FastAPI, React, MySQL |
-| [PERN Authentication Template](https://github.com/dhia336/PERN-TEMPLATE) | Authentication template demonstrating JWT access tokens, refresh-token cookies, and protected routes | PostgreSQL, Express, React, Node.js |
-| [Hackathon Landing Page](https://github.com/dhia336/Hackathon-Web-Page) | Responsive event landing page | HTML, CSS, JavaScript, Bootstrap |
-
-## GitHub contributions
-
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dhia336/dhia336/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dhia336/dhia336/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub contribution graph snake animation" src="https://raw.githubusercontent.com/dhia336/dhia336/output/github-contribution-grid-snake.svg" />
-  </picture>
+  <img src="assets/header.svg" alt="dhia336: I build web apps, Android tools and the ESP32 gadgets they talk to." width="100%">
 </div>
 
-See each repository README for implementation details, setup instructions, and known limitations.
+<br>
+
+## What I work with
+
+<img src="assets/stack.svg" alt="Python, FastAPI, Node.js, Express, React, Vite, JavaScript, HTML, CSS, PHP, SQL, ESP32-CAM, Arduino, BLE, C, Android, Java, Android Studio, MySQL, PostgreSQL, MongoDB, Git, Linux" width="100%">
+
+Coral is web and backend, amber is embedded, teal is Android, grey is data and tooling.
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+## Projects
+
+Each project gets its own signal. Click a row to open the repository.
+
+<a href="https://github.com/dhia336/esp32-cam-ble-remote"><img src="assets/rows/esp32-cam-ble-remote.svg" alt="ESP32-CAM BLE + Wi-Fi Remote" width="100%"></a>
+<a href="https://github.com/dhia336/EyeRule2020"><img src="assets/rows/eyerule2020.svg" alt="20-20-20 Eye Care" width="100%"></a>
+<a href="https://github.com/dhia336/animation-portfolio"><img src="assets/rows/animation-portfolio.svg" alt="Animation Portfolio" width="100%"></a>
+<a href="https://github.com/dhia336/Plant-Timelapse"><img src="assets/rows/plant-timelapse.svg" alt="Plant Timelapse" width="100%"></a>
+<a href="https://github.com/dhia336/Training-Managment-System"><img src="assets/rows/training-managment-system.svg" alt="Training Management System" width="100%"></a>
+<a href="https://github.com/dhia336/PERN-TEMPLATE"><img src="assets/rows/pern-template.svg" alt="PERN Authentication Template" width="100%"></a>
+<a href="https://github.com/dhia336/Hackathon-Web-Page"><img src="assets/rows/hackathon-web-page.svg" alt="Hackathon Landing Page" width="100%"></a>
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+## Activity
+
+![GitHub contribution graph snake animation](https://raw.githubusercontent.com/dhia336/dhia336/output/github-contribution-grid-snake.svg)
+
+See each repository README for setup instructions and known limitations.
