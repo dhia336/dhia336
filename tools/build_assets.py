@@ -52,30 +52,39 @@ def header():
     style = ".cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}"
     return svg(W, H, body, style)
 
+# ---------- icons (Simple Icons, CC0 paths; trademarks belong to their owners) ----------
+import json
+ICONS = json.load(open(os.path.join(os.path.dirname(__file__), "icons.json")))
+ALIAS = {"BLE": "Bluetooth", "ESP32-CAM": "ESP32", "Cloudflare Workers": "Cloudflare", "Bootstrap 5": "Bootstrap"}
+
+def icon(label, x, y, color, size=16):
+    key = ALIAS.get(label, label)
+    if key in ICONS:
+        return f'<path transform="translate({x:.1f},{y:.1f}) scale({size/24:.4f})" fill="{color}" d="{ICONS[key]}"/>'
+    return f'<rect x="{x+4:.1f}" y="{y+4:.1f}" width="8" height="8" fill="{color}"/>'
+
 # ---------- stack marquee ----------
 def stack():
     rows = [
-        ([("Python", CORAL), ("FastAPI", CORAL), ("Node.js", CORAL), ("Express", CORAL), ("React", CORAL),
-          ("Vite", CORAL), ("JavaScript", CORAL), ("HTML", CORAL), ("CSS", CORAL), ("PHP", CORAL), ("SQL", CORAL)], 38),
-        ([("ESP32-CAM", AMBER), ("Arduino", AMBER), ("BLE", AMBER), ("C", AMBER), ("Android", TEAL), ("Java", TEAL),
-          ("Android Studio", TEAL), ("MySQL", SLATE), ("PostgreSQL", SLATE), ("MongoDB", SLATE), ("Git", SLATE), ("Linux", SLATE)], 46)]
-    W, CW, GAP = 1000, 8.6, 44
-    g = ""
+        ([("Python", CORAL), ("FastAPI", CORAL), ("Node.js", CORAL), ("Express", CORAL), ("React", CORAL), ("Vite", CORAL),
+          ("JavaScript", CORAL), ("HTML", CORAL), ("CSS", CORAL), ("PHP", CORAL), ("Supabase", CORAL), ("Cloudflare Workers", CORAL)], 44),
+        ([("Kotlin", TEAL), ("Java", TEAL), ("Android", TEAL), ("Android Studio", TEAL), ("Gradle", TEAL), ("ESP32-CAM", AMBER),
+          ("Arduino", AMBER), ("BLE", AMBER), ("C", AMBER), ("C++", AMBER), ("MySQL", SLATE), ("PostgreSQL", SLATE),
+          ("MongoDB", SLATE), ("Git", SLATE), ("Linux", SLATE)], 54)]
+    W, CW, GAP = 1000, 8.5, 44
+    g, kf = "", ""
     for i, (items, dur) in enumerate(rows):
-        y = 34 + i * 44
-        widths = [14 + len(n) * CW + GAP for n, _ in items]
+        y = 38 + i * 44
+        widths = [24 + len(n) * CW + GAP for n, _ in items]
         Wset = sum(widths)
         copies = math.ceil(W / Wset) + 1
         parts, x = "", 0
         for _ in range(copies):
             for (n, c), w in zip(items, widths):
-                parts += (f'<rect x="{x:.0f}" y="{y-9}" width="7" height="7" fill="{c}"/>'
-                          f'<text x="{x+14:.0f}" y="{y}" font-size="14" fill="{INK}">{html.escape(n)}</text>')
+                parts += icon(n, x, y - 13, c) + f'<text x="{x+24:.0f}" y="{y}" font-size="14" fill="{INK}">{html.escape(n)}</text>'
                 x += w
-        anim = "a" if i == 0 else "b"
-        g += f'<g class="{anim}" style="animation-duration:{dur}s">{parts}</g>'
-        style_k = f"@keyframes a{{to{{transform:translateX(-{Wset:.0f}px)}}}}@keyframes b{{from{{transform:translateX(-{Wset:.0f}px)}}to{{transform:none}}}}"
-        if i == 1: kf = style_k
+        g += f'<g class="{"a" if i == 0 else "b"}" style="animation-duration:{dur}s">{parts}</g>'
+        kf += f"@keyframes {'a' if i == 0 else 'b'}{{{'to' if i == 0 else 'from'}{{transform:translateX({'-' if i == 0 else ''}{Wset:.0f}px)}}{'' if i == 0 else 'to{transform:none}'}}}"
     body = f'''
 <defs>
  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -124,27 +133,38 @@ def wave(kind):
     return poly(pts)
 
 PROJECTS = [
- ("esp32-cam-ble-remote", "ESP32-CAM BLE + Wi-Fi Remote", "Android remote for an ESP32-CAM: BLE controls, SD recording, MJPEG streaming", "Java, Android, BLE, ESP32-CAM, Arduino", AMBER, "ble", 4.2),
- ("EyeRule2020", "20-20-20 Eye Care", "Reminder app with a configurable break timer and a fullscreen overlay", "Android", TEAL, "ramp", 5.0),
- ("animation-portfolio", "Animation Portfolio", "Motion-design portfolio with an interactive gallery and animated typography", "React, GSAP, Three.js", CORAL, "sine", 6.0),
- ("Plant-Timelapse", "Plant Timelapse", "ESP32-CAM captures plant growth images to a microSD card", "ESP32-CAM, Arduino", AMBER, "spike", 3.6),
- ("Training-Managment-System", "Training Management System", "Participants, trainers and training cycles, with dashboard statistics", "FastAPI, React, MySQL", CORAL, "steps", 4.8),
- ("PERN-TEMPLATE", "PERN Authentication Template", "JWT access tokens, refresh-token cookies and protected routes", "PostgreSQL, Express, React, Node.js", CORAL, "pair", 5.4),
- ("Hackathon-Web-Page", "Hackathon Landing Page", "Responsive event landing page", "HTML, CSS, JavaScript, Bootstrap", CORAL, "square", 3.2),
+ # repo, title, description, extra line (flagship only), tags, colour, wave, seconds
+ ("Mitrohelper", "MitroHelper", "Crowd-sourced live sightings for the Tunis metro, installable PWA in Arabic, French and English",
+  "One Cloudflare Worker is the only Supabase writer: Turnstile CAPTCHA, rate limits, TOTP admin",
+  ["Cloudflare Workers", "Supabase", "PostgreSQL", "JavaScript", "PWA"], CORAL, "pair", 5.4),
+ ("esp32-cam-ble-remote", "ESP32-CAM BLE + WiFi Remote", "Android app for an ESP32-CAM: BLE control, WiFi live view, SD recording and browser", None,
+  ["Java", "Android", "BLE", "ESP32-CAM", "Arduino"], AMBER, "ble", 4.2),
+ ("EyeRule2020", "20-20-20", "Fullscreen break overlay over any app, adjustable timer, survives reboots", None,
+  ["Kotlin", "Android", "Gradle"], TEAL, "ramp", 5.0),
+ ("animation-portfolio", "Animation Portfolio", "Portfolio for a stick-figure animator, plain CSS motion, no animation libraries", None,
+  ["React", "Vite", "CSS"], CORAL, "sine", 6.0),
 ]
 
-def row(i, repo, title, desc, tags, col, kind, dur):
-    W, H, X, Y, SW, SH = 1000, 92, 668, 16, 304, 60
+def row(repo, title, desc, extra, tags, col, kind, dur):
+    W, X, SW, SH = 1000, 668, 304, 60
+    H = 118 if extra else 92
+    Y = (H - SH) // 2
+    ty, dy, ey, iy = (34, 56, 76, 90) if extra else (36, 58, None, 66)
+    ex = f'<text x="30" y="{ey}" font-size="12.5" fill="{INK}" opacity=".78">{html.escape(extra)}</text>' if extra else ""
+    ic, x = "", 30
+    for t in tags:
+        ic += icon(t, x, iy, col, 14) + f'<text x="{x+20}" y="{iy+11}" font-size="12" fill="{col}" opacity=".9">{html.escape(t)}</text>'
+        x += 20 + len(t) * 7.3 + 20
     body = f'''
 <defs>
  <clipPath id="c"><rect x="{X}" y="{Y}" width="{SW}" height="{SH}"/></clipPath>
  <filter id="g" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
 </defs>
 <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="8" fill="{BG}" stroke="{GRID}"/>
-<rect x="0" y="14" width="4" height="64" fill="{col}"/>
-<text x="30" y="36" font-size="18" font-weight="700" fill="{INK}">{html.escape(title)}</text>
-<text x="30" y="58" font-size="13" fill="{MUTED}">{html.escape(desc)}</text>
-<text x="30" y="77" font-size="12" fill="{col}" opacity=".85">{html.escape(tags)}</text>
+<rect x="0" y="14" width="{5 if extra else 4}" height="{H-28}" fill="{col}"/>
+<text x="30" y="{ty}" font-size="18" font-weight="700" fill="{INK}">{html.escape(title)}</text>
+<text x="30" y="{dy}" font-size="13" fill="{MUTED}">{html.escape(desc)}</text>
+{ex}{ic}
 <rect x="{X}" y="{Y}" width="{SW}" height="{SH}" rx="4" fill="#0e1c1f"/>
 {grid(X, Y, SW, SH, 38, 2)}
 <g clip-path="url(#c)"><g transform="translate({X},{Y})"><g class="w" style="animation-duration:{dur}s">
@@ -155,10 +175,13 @@ def row(i, repo, title, desc, tags, col, kind, dur):
     return svg(W, H, body, style)
 
 if __name__ == "__main__":
+    import glob
     os.makedirs(os.path.join(OUT, "rows"), exist_ok=True)
+    for old in glob.glob(os.path.join(OUT, "rows", "*.svg")):
+        os.remove(old)
     out = {"header.svg": header(), "stack.svg": stack(), "divider.svg": divider()}
-    for i, p in enumerate(PROJECTS):
-        out[f"rows/{p[0].lower()}.svg"] = row(i, *p)
+    for p in PROJECTS:
+        out[f"rows/{p[0].lower()}.svg"] = row(*p)
     for name, content in out.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(content)

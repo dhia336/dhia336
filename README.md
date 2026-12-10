@@ -6,23 +6,20 @@
 
 ## What I work with
 
-<img src="assets/stack.svg" alt="Python, FastAPI, Node.js, Express, React, Vite, JavaScript, HTML, CSS, PHP, SQL, ESP32-CAM, Arduino, BLE, C, Android, Java, Android Studio, MySQL, PostgreSQL, MongoDB, Git, Linux" width="100%">
+<img src="assets/stack.svg" alt="Python, FastAPI, Node.js, Express, React, Vite, JavaScript, HTML, CSS, PHP, Supabase, Cloudflare Workers, Kotlin, Java, Android, Gradle, ESP32, Arduino, BLE, C, C++, MySQL, PostgreSQL, MongoDB, Git, Linux" width="100%">
 
-Coral is web and backend, amber is embedded, teal is Android, grey is data and tooling.
+Coral is web and backend, teal is Android, amber is embedded, grey is data and tooling.
 
 <img src="assets/divider.svg" alt="" width="100%">
 
-## Projects
+## Selected work
 
-Each project gets its own signal. Click a row to open the repository.
+MitroHelper is the main one. Click a row to open the repository.
 
-<a href="https://github.com/dhia336/esp32-cam-ble-remote"><img src="assets/rows/esp32-cam-ble-remote.svg" alt="ESP32-CAM BLE + Wi-Fi Remote" width="100%"></a>
-<a href="https://github.com/dhia336/EyeRule2020"><img src="assets/rows/eyerule2020.svg" alt="20-20-20 Eye Care" width="100%"></a>
+<a href="https://github.com/dhia336/Mitrohelper"><img src="assets/rows/mitrohelper.svg" alt="MitroHelper" width="100%"></a>
+<a href="https://github.com/dhia336/esp32-cam-ble-remote"><img src="assets/rows/esp32-cam-ble-remote.svg" alt="ESP32-CAM BLE + WiFi Remote" width="100%"></a>
+<a href="https://github.com/dhia336/EyeRule2020"><img src="assets/rows/eyerule2020.svg" alt="20-20-20" width="100%"></a>
 <a href="https://github.com/dhia336/animation-portfolio"><img src="assets/rows/animation-portfolio.svg" alt="Animation Portfolio" width="100%"></a>
-<a href="https://github.com/dhia336/Plant-Timelapse"><img src="assets/rows/plant-timelapse.svg" alt="Plant Timelapse" width="100%"></a>
-<a href="https://github.com/dhia336/Training-Managment-System"><img src="assets/rows/training-managment-system.svg" alt="Training Management System" width="100%"></a>
-<a href="https://github.com/dhia336/PERN-TEMPLATE"><img src="assets/rows/pern-template.svg" alt="PERN Authentication Template" width="100%"></a>
-<a href="https://github.com/dhia336/Hackathon-Web-Page"><img src="assets/rows/hackathon-web-page.svg" alt="Hackathon Landing Page" width="100%"></a>
 
 <img src="assets/divider.svg" alt="" width="100%">
 
